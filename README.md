@@ -165,7 +165,7 @@ AI_ADVICE_COOLDOWN_SECONDS=15
 ### 后端
 
 ```powershell
-cd F:\chatgpt\proincodex\AIStudyMate\backend
+cd backend
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe create_tables.py
 .\.venv\Scripts\python.exe -m uvicorn main:app --reload
@@ -181,7 +181,7 @@ http://127.0.0.1:8000/docs
 ### 前端
 
 ```powershell
-cd F:\chatgpt\proincodex\AIStudyMate\frontend
+cd frontend
 python -m http.server 5500
 ```
 
@@ -287,22 +287,10 @@ API Key 只保存在后端 `.env`，前端永远不会直接访问 DeepSeek。
 - 当前使用 `create_all()` 建表，后续迭代建议接入 Alembic。
 - 尚未实现密码重置、任务分页、独立学习计划表和管理员功能。
 
-## GitHub 上传
+## 面试准备
 
-如果还没有 GitHub 仓库，先在 GitHub 创建空仓库，然后执行：
+完整的项目架构、JWT、AI 接入和面试介绍稿见：
 
-```powershell
-cd F:\chatgpt\proincodex\AIStudyMate
-git remote add origin https://github.com/<你的用户名>/<仓库名>.git
-git branch -M main
-git push -u origin main
-```
+[docs/interview-prep.md](docs/interview-prep.md)
 
-推送前确认：
-
-```powershell
-git status
-```
-
-不要把 `.env`、API Key、SQL Server 数据文件或虚拟环境提交到 GitHub。
 

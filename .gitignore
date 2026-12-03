@@ -1,0 +1,33 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+backend/.venv/
+.venv/
+
+# Local environment files
+backend/.env
+.env
+
+# Logs and runtime files
+*.log
+*.pid
+
+# Tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tmp_edge*/
+
+# Local database artifacts
+*.bak
+*.mdf
+*.ldf
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

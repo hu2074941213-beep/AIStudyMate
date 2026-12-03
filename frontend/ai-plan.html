@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7f5">
+    <title>AI 学习计划 | AI StudyMate</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="app-page">
+    <header class="app-header">
+        <div class="app-header-inner">
+            <a class="brand app-brand" href="dashboard.html" aria-label="AI StudyMate 学习首页">
+                <span class="brand-mark" aria-hidden="true">A</span>
+                <span class="brand-name">AI StudyMate</span>
+            </a>
+
+            <div class="app-header-actions">
+                <div class="header-user">
+                    <span id="header-avatar" class="user-avatar" aria-hidden="true">S</span>
+                    <div class="header-user-copy">
+                        <strong id="header-username">正在加载...</strong>
+                        <span>学习者</span>
+                    </div>
+                </div>
+                <button id="logout-button" class="secondary-button" type="button">退出登录</button>
+                <button
+                    id="menu-toggle"
+                    class="menu-button"
+                    type="button"
+                    aria-label="打开导航菜单"
+                    aria-controls="app-sidebar"
+                    aria-expanded="false"
+                >
+                    <span class="menu-icon" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div id="app-shell" class="app-shell">
+        <aside id="app-sidebar" class="app-sidebar" aria-label="系统导航">
+            <nav class="side-nav">
+                <a class="side-nav-item" href="dashboard.html">
+                    <span class="side-nav-index">01</span>
+                    <span>首页</span>
+                </a>
+                <a class="side-nav-item" href="tasks.html">
+                    <span class="side-nav-index">02</span>
+                    <span>学习任务</span>
+                </a>
+                <a class="side-nav-item side-nav-active" href="ai-plan.html" aria-current="page">
+                    <span class="side-nav-index">03</span>
+                    <span>AI 计划</span>
+                </a>
+                <a class="side-nav-item" href="ai-advice.html">
+                    <span class="side-nav-index">04</span>
+                    <span>AI 建议</span>
+                </a>
+            </nav>
+            <div class="side-note">
+                <span>AI 规划</span>
+                <strong>从目标开始</strong>
+            </div>
+        </aside>
+
+        <button id="sidebar-backdrop" class="sidebar-backdrop" type="button" aria-label="关闭导航菜单"></button>
+
+        <main class="app-main">
+            <section class="workspace-heading">
+                <div>
+                    <p class="form-kicker">AI 学习计划</p>
+                    <h1>把学习目标拆成每日任务</h1>
+                    <p>填写目标、基础、天数和每日时间，由 AI 生成结构化计划。</p>
+                </div>
+                <span class="date-chip">确认后写入学习任务</span>
+            </section>
+
+            <div class="plan-workspace-grid">
+                <section class="workspace-section plan-form-section">
+                    <div class="section-heading">
+                        <div>
+                            <p class="panel-kicker">PLAN INPUT</p>
+                            <h2>计划条件</h2>
+                        </div>
+                    </div>
+
+                    <form id="plan-form" class="task-form" novalidate>
+                        <div class="field">
+                            <label for="plan-goal">学习目标</label>
+                            <textarea
+                                id="plan-goal"
+                                maxlength="500"
+                                rows="4"
+                                placeholder="例如：掌握 Python 基础并完成一个小项目"
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="field">
+                            <label for="plan-level">当前基础水平</label>
+                            <input
+                                id="plan-level"
+                                type="text"
+                                maxlength="200"
+                                placeholder="例如：了解变量和循环，没有项目经验"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-row">
+                            <div class="field">
+                                <label for="plan-days">学习天数</label>
+                                <input id="plan-days" type="number" min="1" max="30" value="7" required>
+                            </div>
+                            <div class="field">
+                                <label for="plan-minutes">每天可用时间</label>
+                                <input id="plan-minutes" type="number" min="15" max="720" value="60" required>
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label for="plan-start-date">计划开始日期</label>
+                            <input id="plan-start-date" type="date" required>
+                        </div>
+
+                        <button id="generate-plan-button" class="primary-button" type="submit">生成学习计划</button>
+                        <p id="plan-form-message" class="form-message" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
+
+                <section class="workspace-section plan-result-section">
+                    <div class="section-heading">
+                        <div>
+                            <p class="panel-kicker">AI RESULT</p>
+                            <h2>每日学习任务</h2>
+                        </div>
+                        <span id="plan-task-count" class="section-meta">尚未生成</span>
+                    </div>
+
+                    <div id="plan-empty" class="task-state task-empty plan-empty">
+                        <span class="task-empty-mark" aria-hidden="true">AI</span>
+                        <div>
+                            <h3>等待生成学习计划</h3>
+                            <p>填写左侧条件后生成，结果只在当前页面展示。</p>
+                        </div>
+                    </div>
+
+                    <div id="plan-loading" class="task-state" hidden>
+                        <span class="loading-line"></span>
+                        <p>AI 正在规划每日任务，请稍候...</p>
+                    </div>
+
+                    <div id="plan-result" hidden>
+                        <div class="plan-result-heading">
+                            <div>
+                                <h3 id="plan-title">学习计划</h3>
+                                <p id="plan-goal">学习目标</p>
+                            </div>
+                            <button id="save-plan-button" class="primary-button compact-button" type="button" hidden>
+                                保存到学习任务
+                            </button>
+                        </div>
+                        <p id="save-plan-message" class="form-message" role="status" aria-live="polite"></p>
+                        <div id="plan-task-list" class="plan-task-list"></div>
+                    </div>
+                </section>
+            </div>
+
+            <p id="page-message" class="dashboard-message" role="status" aria-live="polite"></p>
+        </main>
+    </div>
+
+    <script src="js/ai-plan.js" defer></script>
+</body>
+</html>

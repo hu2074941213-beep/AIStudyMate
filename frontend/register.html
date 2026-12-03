@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#173d38">
+    <title>注册 | AI StudyMate</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="auth-page">
+    <main class="auth-shell">
+        <section class="brand-panel" aria-label="AI StudyMate">
+            <a class="brand" href="index.html" aria-label="AI StudyMate 登录页">
+                <span class="brand-mark" aria-hidden="true">A</span>
+                <span class="brand-name">AI StudyMate</span>
+            </a>
+
+            <div class="brand-copy">
+                <p class="brand-kicker">START YOUR STUDY ROUTINE</p>
+                <h1>从今天开始，<br>积累你的学习成果。</h1>
+                <p>建立清晰的学习节奏，让每一步努力都有记录。</p>
+            </div>
+
+            <div class="brand-footer">
+                <span>Plan</span>
+                <span>Focus</span>
+                <span>Review</span>
+            </div>
+        </section>
+
+        <section class="form-panel">
+            <div class="form-wrap">
+                <header class="form-header">
+                    <p class="form-kicker">创建账号</p>
+                    <h2>开始你的学习计划</h2>
+                    <p>填写基本信息，建立你的学习空间。</p>
+                </header>
+
+                <form id="register-form" class="auth-form" novalidate>
+                    <div class="field">
+                        <label for="register-username">用户名</label>
+                        <input
+                            id="register-username"
+                            name="username"
+                            type="text"
+                            placeholder="3-20 位字母、数字或下划线"
+                            autocomplete="username"
+                            minlength="3"
+                            maxlength="20"
+                            required
+                        >
+                        <p id="register-username-error" class="field-error" aria-live="polite"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="register-password">密码</label>
+                        <input
+                            id="register-password"
+                            name="password"
+                            type="password"
+                            placeholder="至少 6 个字符"
+                            autocomplete="new-password"
+                            minlength="6"
+                            required
+                        >
+                        <p id="register-password-error" class="field-error" aria-live="polite"></p>
+                    </div>
+
+                    <div class="field">
+                        <label for="register-confirm-password">确认密码</label>
+                        <input
+                            id="register-confirm-password"
+                            name="confirmPassword"
+                            type="password"
+                            placeholder="再次输入密码"
+                            autocomplete="new-password"
+                            minlength="6"
+                            required
+                        >
+                        <p id="register-confirm-error" class="field-error" aria-live="polite"></p>
+                    </div>
+
+                    <button class="primary-button" type="submit">注册</button>
+                    <p id="register-message" class="form-message" role="status" aria-live="polite"></p>
+                </form>
+
+                <p class="auth-switch">
+                    已经有账号？
+                    <a href="index.html">返回登录</a>
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/register.js" defer></script>
+</body>
+</html>
